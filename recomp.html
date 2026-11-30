@@ -194,7 +194,7 @@ body.chat-open.chat-max main{padding-bottom:24px}
 
 <script>
 /* ================= DATA ================= */
-const START='2026-11-02', END='2026-12-31';
+const START='2026-11-02', END='2027-02-21';
 const DOWS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 /* Movement-pattern taxonomy (wger / free-exercise-db style: category + equipment per exercise) */
 const PAT={squat:'Squat',hinge:'Hinge',lunge:'Single-leg',hip:'Hip thrust',legcurl:'Leg curl',legext:'Leg extension',abd:'Hip abduction',calf:'Calves',hpush:'Horizontal press',ipush:'Incline press',fly:'Chest fly',vpush:'Overhead press',hpull:'Row',vpull:'Vertical pull',lat:'Lateral delts',rear:'Rear delts',tri:'Triceps',bi:'Biceps',core:'Core'};
@@ -288,11 +288,21 @@ RUN:{n:'Easy run 30–40 min',k:'cardio',d:'Zone 2, slower than 10:30/mi. Stop a
 BIKE:{n:'Bike intervals',k:'cardio',d:'10 min easy, then 6–8 × 1 min hard / 2 min easy, 5 min cool-down. PF upright or recumbent bike works; Zwift if at home.',ex:[]},
 SPIN:{n:'Easy spin or swim 30 min',k:'cardio',d:'Optional. Flush the marathon out of the legs. Skip if sore.',ex:[]},
 WALK:{n:'Walk 60 min',k:'rest',d:'Or 10,000 steps across the day.',ex:[]},
+RA:{n:'Lift A · upper focus',k:'lift',d:'12-week plan. Rest 60–90 s. Stop every set with 1–2 good reps left. When all sets hit the top of the range, add the smallest weight jump next time. Finish with triceps pushdown + curl back to back if time allows. 20-minute minimum: first three lifts, 2 sets each.',ex:[['dbbench',3,'8-12'],['latpd',3,'8-12'],['dbohp',3,'8-12'],['cablerow',3,'10-12'],['goblet',2,'10-12'],['pushdown',2,'12-15'],['hammer',2,'12-15'],['plank',3,'30-45s']]},
+RB:{n:'Lift B · lower focus',k:'lift',d:'12-week plan. Rest 60–90 s, 1–2 reps left on every set. Push-ups stop 2 short of failure. Finish with 3 dead hangs for max time (pull-up bar or Smith bar set high). 20-minute minimum: first three lifts, 2 sets each.',ex:[['smsquat',3,'8-12'],['dbrdl',3,'8-12'],['bss',2,'10 each'],['legcurl',3,'10-15'],['calfpress',3,'12-15'],['pushup',3,'2 short of failure']]},
+RC:{n:'Lift C · full body',k:'lift',d:'12-week plan. Morning session. Rest 60–90 s, 1–2 reps left on every set. Farmer carry with heavy dumbbells (no kettlebells at Planet Fitness). 20-minute minimum: first three lifts, 2 sets each.',ex:[['incdb',3,'8-12'],['pullup',3,'6-10'],['legpress',3,'10-12'],['smhip',3,'10-12'],['latraise',2,'12-15'],['facepull',2,'12-15'],['kbcarry',3,'40 steps']]},
+VR:{n:'Norwegian 4×4 · run',k:'cardio',d:'10 min easy, then 4 × 4 min hard at 85–95% max HR / 3 min easy at ~70%, 5 min cool-down. ~40 min. Treadmill at 4–6% incline or a steady outdoor hill or loop. HR should reach the zone in the second half of each rep. Hold one even pace for all four; when they feel controlled, add a little speed or incline next time. Run down? Make it Zone 2 instead.',ex:[]},
+VB:{n:'Norwegian 4×4 · bike',k:'cardio',d:'10 min easy, then 4 × 4 min hard at 85–95% max HR / 3 min easy at ~70%, 5 min cool-down. ~40 min. Indoor bike or trainer, cadence 85–95. HR should reach the zone in the second half of each rep. Hold one even power for all four; when they feel controlled, add a little resistance next time. Run down? Make it Zone 2 instead.',ex:[]},
+Z2E:{n:'Easy Zone 2 run 40–50 min',k:'cardio',d:'Full-sentence pace the whole way. Legs dead from Wednesday or recovery in the red: walk-jog or use the bike. Can swap for yoga or Pilates up to twice a month.',ex:[]},
+L1:{n:'Long Zone 2 ride or run 75–90 min',k:'cardio',d:'Morning. Easy the whole way. Alternate bike and run weekly; cap run weeks at 60–90 min.',ex:[]},
+L2:{n:'Long Zone 2 ride or run 90–105 min',k:'cardio',d:'Morning. Easy the whole way. Alternate bike and run weekly; cap run weeks at 60–90 min.',ex:[]},
+L3:{n:'Long Zone 2 ride or run 105–120 min',k:'cardio',d:'Morning. Easy the whole way. Alternate bike and run weekly; cap run weeks at 60–90 min.',ex:[]},
+OFF:{n:'Rest (or yoga / Pilates)',k:'rest',d:'Full rest day. Yoga or Pilates fits here. Good night for dinner out.',ex:[]},
 REST:{n:'Rest',k:'rest',d:'Holidays are for walking.',ex:[]}
 };
 /* Mon→Sun. Weeks 2–5 = Block 1 (5-day split: 2 full-body lifts, 1 kettlebell day, 1 Zone 2 long, 1 VO2max). Week 2 keeps the hard cardio easy while the marathon clears. */
-const WEEK_PLAN={1:['FB','WALK','FB','WALK','FB','SPIN','WALK'],2:['FBA','RUN','KB','FBB','WALK','Z2','WALK'],8:['DLL','DLU','TEST','WALK','REST','WALK','REST'],def:['FBA','VO2','KB','FBB','WALK','Z2','WALK']};
-const PHASES=[[1,'Recover + learn the lifts'],[2,'Block 1 · find working weights'],[3,'Block 1 · progressive overload'],[6,'Block 2 · reassess after 4 weeks'],[7,'Peak loads'],[8,'Deload + re-test'],[9,'Carry on']];
+const WEEK_PLAN={1:['FB','WALK','FB','WALK','FB','SPIN','WALK'],2:['FBA','RUN','KB','FBB','WALK','Z2','WALK'],3:['FBA','VO2','KB','FBB','WALK','Z2','WALK'],4:['FBA','VO2','KB','FBB','WALK','Z2','WALK'],5:['RA','VR','RB','Z2E','OFF','RC','L1'],6:['RA','VB','RB','Z2E','OFF','RC','L1'],7:['RA','VR','RB','Z2E','OFF','RC','L1'],8:['RA','VB','RB','Z2E','OFF','RC','L1'],9:['RA','VR','RB','Z2E','OFF','RC','L2'],10:['RA','VB','RB','Z2E','OFF','RC','L2'],11:['RA','VR','RB','Z2E','OFF','RC','L2'],12:['RA','VB','RB','Z2E','OFF','RC','L2'],13:['RA','VR','RB','Z2E','OFF','RC','L3'],14:['RA','VB','RB','Z2E','OFF','RC','L3'],15:['RA','VR','RB','Z2E','OFF','RC','L3'],16:['RA','VB','RB','Z2E','OFF','RC','L3'],def:['RA','VB','RB','Z2E','OFF','RC','L3']};
+const PHASES=[[1,'Recover + learn the lifts'],[2,'Block 1 · find working weights'],[3,'Block 1 · progressive overload'],[5,'12-week plan · Phase 1 · rhythm'],[9,'12-week plan · Phase 2 · build'],[12,'Phase 2 · lighter week: drop one set per lift'],[13,'12-week plan · Phase 3 · push']];
 const MEALS={
 b1:{s:'b',n:'Eggs, egg whites, oats + berries',k:550,p:45,c:55,f:16,i:['eggs x3','egg whites 1 cup','oats 1/2 cup','berries 1 cup']},
 b2:{s:'b',n:'Greek yogurt bowl (granola, chia, berries)',k:480,p:42,c:58,f:10,i:['nonfat Greek yogurt 1.5 cups','berries 1 cup','granola 1/4 cup','chia 1 tbsp']},
@@ -489,7 +499,7 @@ function vToday(m){
     ${t?`<h3 style="margin-top:6px">${esc(t.n)}</h3><p class="small muted" style="margin:4px 0">${esc(t.d)}</p>
      ${day.ex.length?`<div style="margin:6px 0">${day.ex.map(e=>`<div class="xrow"><span class="nm">${exName(e.id)}</span><span class="num muted small">${e.sets}×${esc(e.reps)}</span></div>`).join('')}</div>`:''}
      <div class="stack" style="margin-top:10px"><button class="btn primary block" id="tdStart">${dayDone(d)?'View log ✓':(dayLog(d)?'Continue':'Start')} ${t.k==='lift'?'workout':'session'}</button><button class="btn" id="tdEdit">Change today's session</button></div>`
-     :`<p class="small muted">The plan runs Nov 2 – Dec 31, 2026.</p>`}
+     :`<p class="small muted">The plan runs Nov 2, 2026 – Feb 21, 2027.</p>`}
    </div>
    <div class="card">
     <div class="row between"><h2>Today's plate</h2><button class="btn sm" id="tdEat">Full log</button></div>
@@ -532,8 +542,8 @@ function renderStrava(){
 /* ================= CALENDAR ================= */
 function vCalendar(m){
   const t=today();if(!S.calWeek)S.calWeek=(t>=START&&t<=END)?weekNo(t):1;const w=S.calWeek;const ds=weekDates(w);
-  m.innerHTML=`<div style="margin-bottom:10px"><div class="eyebrow">Nov 2 – Dec 31, 2026</div><h1>Week ${w} · ${esc(phase(w))}</h1></div>
-  <div class="chips" id="wchips">${Array.from({length:9},(_,i)=>i+1).map(x=>`<button class="chip ${t>=START&&t<=END&&weekNo(t)===x?'today':''}" data-w="${x}" aria-pressed="${x===w}">W${x}</button>`).join('')}</div>
+  m.innerHTML=`<div style="margin-bottom:10px"><div class="eyebrow">Nov 2, 2026 – Feb 21, 2027</div><h1>Week ${w} · ${esc(phase(w))}</h1></div>
+  <div class="chips" id="wchips">${Array.from({length:weekNo(END)},(_,i)=>i+1).map(x=>`<button class="chip ${t>=START&&t<=END&&weekNo(t)===x?'today':''}" data-w="${x}" aria-pressed="${x===w}">W${x}</button>`).join('')}</div>
   <div class="stack" style="margin-top:10px">${ds.map(d=>{const p=planDay(d),tp=TPL[p.tpl];const changed=!!S.plan.days[d];return `<button class="dayrow ${tp.k} ${d===t?'today':''} ${dayDone(d)?'done':''}" data-d="${d}"><div><div class="dw">${DOWS[pd(d).getDay()]}</div><div class="dd">${+d.slice(8)}</div></div><div><div class="t">${esc(tp.n)}</div><div class="s">${tp.ex.length?p.ex.length+' exercises':esc(tp.d.split('.')[0])}${changed?' · edited':''}</div></div><div>${dayDone(d)?'<span class="pill ok">done</span>':`<span class="pill ${tp.k}">${tp.k}</span>`}</div></button>`}).join('')}</div>
   <p class="small muted" style="margin-top:10px">Tap a day to change the session, swap it with another date, or edit its exercises.</p>`;
   m.querySelectorAll('#wchips .chip').forEach(b=>b.onclick=()=>{S.calWeek=+b.dataset.w;render()});
@@ -892,15 +902,14 @@ function vSettings(m){
     <label class="row" style="margin-top:8px"><input type="checkbox" id="hack" ${g.hack?'checked':''}> My location has a hack squat</label>
     <p class="small muted">Assumed on the floor: dumbbells to 75 lb, Smith machines, cable crossover, leg press, leg extension, seated/lying leg curl, hip abduction, chest/incline/shoulder press machines, pec fly / rear delt, lat pulldown, seated row, assisted pull-up, preacher, triceps machine, ab crunch, 45° back extension, adjustable benches, Synrgy360 rig, treadmills, bikes, stair climbers. Not available: squat rack, free barbell, bumper plates. Swap lists are ranked on that assumption.</p>
    </div>
-   <div class="card"><h2>The 8-week plan</h2>
+   <div class="card"><h2>The plan</h2>
     <div class="tbl"><table><tr><th>Wk</th><th>Dates</th><th>Focus</th><th>Lifting</th><th>Cardio</th></tr>
      <tr><td>1</td><td>Nov 2–8</td><td>Recover, learn the lifts</td><td>3 full-body, light</td><td>Walks; 1 easy spin</td></tr>
      <tr><td>2</td><td>Nov 9–15</td><td>Block 1 · find working weights</td><td>Full Body A + B (60 min cap, 2 RIR) + kettlebell day</td><td>Easy run Tue, Zone 2 long Sat</td></tr>
-     <tr><td>3–5</td><td>Nov 16–Dec 6</td><td>Block 1 · progressive overload</td><td>A + B; +5/+10 lb when all sets hit the top of the range. KB: add reps, then bell size</td><td>VO2max 4×4 Tue, Zone 2 long Sat</td></tr>
-     <tr><td>6</td><td>Dec 7–13</td><td>Block 2 · reassess</td><td>Same split until re-planned at the 4-week mark</td><td>Same</td></tr>
-     <tr><td>7</td><td>Dec 14–20</td><td>Peak loads</td><td>A + B, first set to 1 RIR; KB heavy</td><td>Same</td></tr>
-     <tr><td>8</td><td>Dec 21–27</td><td>Deload + re-test</td><td>2 light + re-test Wed 23rd; Christmas off</td><td>Walks only</td></tr>
-     <tr><td>9</td><td>Dec 28–31</td><td>Carry on</td><td>Full body A + B</td><td>Easy run</td></tr></table></div>
+     <tr><td>3–4</td><td>Nov 16–29</td><td>Block 1 · progressive overload</td><td>A + B; +5/+10 lb when all sets hit the top of the range. KB: add reps, then bell size</td><td>VO2max 4×4 Tue, Zone 2 long Sat</td></tr>
+     <tr><td>5–8</td><td>Nov 30–Dec 27</td><td>12-week plan · Phase 1 · rhythm</td><td>Lift A Mon, B Wed, C Sat; 2–3 sets, 2 reps left</td><td>Norwegian 4×4 Tue (run odd weeks, bike even), easy run Thu, long 75–90 min Sun</td></tr>
+     <tr><td>9–12</td><td>Dec 28–Jan 24</td><td>Phase 2 · build</td><td>3 sets, add weight weekly; week 12 drop one set</td><td>Norwegian 4×4 Tue, easy run Thu, long 90–105 min Sun</td></tr>
+     <tr><td>13–16</td><td>Jan 25–Feb 21</td><td>Phase 3 · push</td><td>3–4 sets on the first two lifts</td><td>Norwegian 4×4 Tue, easy run Thu, long 105–120 min Sun</td></tr></table></div>
     <p class="small muted">Weekly rhythm (Mon→Sun): Full Body A · VO2max · Kettlebell · Full Body B · walk · Zone 2 long · walk. Keep the kettlebell day off the day before a lift, and keep Zone 2 truly easy — the VO2 and KB days are all the intensity you need.</p>
     <p class="small muted">Progression: when every set reaches the top of its rep range, the logger suggests +5 lb (upper) / +10 lb (lower) next time. Miss the bottom of the range two sessions running → drop 10% and rebuild.</p>
    </div>
